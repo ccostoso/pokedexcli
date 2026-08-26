@@ -7,19 +7,12 @@ import (
 	"strings"
 )
 
-// cleanInput takes a string and returns a slice of strings separated by whitespace. It also removes any leading or trailing whitespace from the input string.
-func cleanInput(text string) []string {
-	// strings.TrimSpace removes leading and trailing whitespace from the input string.
-	text = strings.TrimSpace(text)
-	// strings.ToLower converts the input string to lowercase.
-	text = strings.ToLower(text)
-	// strings.Fields splits the input string into a slice of strings based on whitespace.
-	return strings.Fields(text)
+type config struct {
+	commands map[string]cliCommand
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
-	commands := getCommands()
 
 	for {
 		fmt.Print("Pokedex > ")
@@ -27,11 +20,12 @@ func startRepl() {
 			break
 		}
 		input := scanner.Text()
-		cleanedInput := cleanInput(input)
-		if len(cleanedInput) > 0 {
-			command := cleanedInput[0]
-			if cmd, exists := commands[command]; exists {
-				err := cmd.callback()
+		words := cleanInput(input)
+
+		if len(words) > 0 {
+			command := words[0]
+			if cmd, exists := cfg.commands[command]; exists {
+				err := cmd.callback(cfg)
 				if err != nil {
 					fmt.Println("Error:", err)
 				}
@@ -49,7 +43,7 @@ func startRepl() {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(cfg *config) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -65,4 +59,14 @@ func getCommands() map[string]cliCommand {
 			callback:    commandExit,
 		},
 	}
+}
+
+// cleanInput takes a string and returns a slice of strings separated by whitespace. It also removes any leading or trailing whitespace from the input string.
+func cleanInput(text string) []string {
+	// strings.TrimSpace removes leading and trailing whitespace from the input string.
+	text = strings.TrimSpace(text)
+	// strings.ToLower converts the input string to lowercase.
+	text = strings.ToLower(text)
+	// strings.Fields splits the input string into a slice of strings based on whitespace.
+	return strings.Fields(text)
 }
