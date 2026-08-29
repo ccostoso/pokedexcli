@@ -7,11 +7,13 @@ import (
 	"strings"
 
 	"github.com/ccostoso/pokedexcli/internal/pokeapi"
+	"github.com/ccostoso/pokedexcli/internal/pokecache"
 )
 
 type config struct {
 	commands             map[string]cliCommand
 	pokeapiClient        pokeapi.Client
+	pokecache            pokecache.Cache
 	nextLocationsURL     *string
 	previousLocationsURL *string
 }

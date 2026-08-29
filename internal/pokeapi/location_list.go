@@ -7,7 +7,7 @@ import (
 )
 
 func (c *Client) ListLocations(pageURL *string) (RespShallowLocations, error) {
-	url := baseURL + "/location-area/"
+	url := DefaultLocationAreaURL
 	if pageURL != nil {
 		url = *pageURL
 	}
