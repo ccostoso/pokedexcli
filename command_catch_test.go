@@ -28,7 +28,7 @@ func TestCommandCatch(t *testing.T) {
 		commands:      getCommands(),
 		pokeapiClient: pokeapi.NewClient(5 * time.Second),
 		pokecache:     pokecache.NewCache(5 * time.Minute),
-		caughtPokemon: make(map[string]pokeapi.RespPokemon),
+		caughtPokemon: make(map[string]CaughtPokemon),
 	}
 
 	for _, c := range cases {

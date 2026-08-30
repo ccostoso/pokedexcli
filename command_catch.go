@@ -29,7 +29,12 @@ func commandCatch(cfg *config, args ...string) error {
 
 	if tryCatch(pokemon.BaseExperience) {
 		fmt.Printf("You caught %s!\n", pokemonName)
-		cfg.caughtPokemon[pokemonName] = pokemon
+		// Preserve the original catch order if this Pokémon was already caught before
+		order := len(cfg.caughtPokemon)
+		if existing, ok := cfg.caughtPokemon[pokemonName]; ok {
+			order = existing.Order
+		}
+		cfg.caughtPokemon[pokemonName] = CaughtPokemon{RespPokemon: pokemon, Order: order}
 	} else {
 		fmt.Printf("%s escaped!\n", pokemonName)
 	}

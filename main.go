@@ -14,8 +14,7 @@ func main() {
 		commands:      getCommands(),
 		pokeapiClient: pokeClient,
 		pokecache:     pokeCache,
-		caughtPokemon: map[string]pokeapi.RespPokemon{},
-		// STILL NEED TO ADD POKEDEX FOR CAUGHT POKEMON!!!
+		caughtPokemon: map[string]CaughtPokemon{},
 	}
 
 	startRepl(cfg)

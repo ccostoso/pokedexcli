@@ -36,25 +36,27 @@ Types:
 		commands:      getCommands(),
 		pokeapiClient: pokeapi.NewClient(5 * time.Second),
 		pokecache:     pokecache.NewCache(5 * time.Minute),
-		caughtPokemon: make(map[string]pokeapi.RespPokemon),
+		caughtPokemon: make(map[string]CaughtPokemon),
 	}
 
-	cfg.caughtPokemon["pidgey"] = pokeapi.RespPokemon{
-		Name:           "pidgey",
-		Height:         3,
-		Weight:         18,
-		BaseExperience: 50,
-		Stats: []pokeapi.Stat{
-			{Stat: pokeapi.NamedAPIResource{Name: "hp"}, BaseStat: 40},
-			{Stat: pokeapi.NamedAPIResource{Name: "attack"}, BaseStat: 45},
-			{Stat: pokeapi.NamedAPIResource{Name: "defense"}, BaseStat: 40},
-			{Stat: pokeapi.NamedAPIResource{Name: "special-attack"}, BaseStat: 35},
-			{Stat: pokeapi.NamedAPIResource{Name: "special-defense"}, BaseStat: 35},
-			{Stat: pokeapi.NamedAPIResource{Name: "speed"}, BaseStat: 56},
-		},
-		Types: []pokeapi.Type{
-			{Type: pokeapi.NamedAPIResource{Name: "normal"}},
-			{Type: pokeapi.NamedAPIResource{Name: "flying"}},
+	cfg.caughtPokemon["pidgey"] = CaughtPokemon{
+		RespPokemon: pokeapi.RespPokemon{
+			Name:           "pidgey",
+			Height:         3,
+			Weight:         18,
+			BaseExperience: 50,
+			Stats: []pokeapi.Stat{
+				{Stat: pokeapi.NamedAPIResource{Name: "hp"}, BaseStat: 40},
+				{Stat: pokeapi.NamedAPIResource{Name: "attack"}, BaseStat: 45},
+				{Stat: pokeapi.NamedAPIResource{Name: "defense"}, BaseStat: 40},
+				{Stat: pokeapi.NamedAPIResource{Name: "special-attack"}, BaseStat: 35},
+				{Stat: pokeapi.NamedAPIResource{Name: "special-defense"}, BaseStat: 35},
+				{Stat: pokeapi.NamedAPIResource{Name: "speed"}, BaseStat: 56},
+			},
+			Types: []pokeapi.Type{
+				{Type: pokeapi.NamedAPIResource{Name: "normal"}},
+				{Type: pokeapi.NamedAPIResource{Name: "flying"}},
+			},
 		},
 	}
 

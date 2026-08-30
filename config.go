@@ -9,7 +9,13 @@ type config struct {
 	commands             map[string]cliCommand
 	pokeapiClient        pokeapi.Client
 	pokecache            pokecache.Cache
-	caughtPokemon        map[string]pokeapi.RespPokemon
+	caughtPokemon        map[string]CaughtPokemon
 	nextLocationsURL     *string
 	previousLocationsURL *string
+}
+
+// CaughtPokemon tracks catch order alongside the API data, since map iteration order is randomized
+type CaughtPokemon struct {
+	pokeapi.RespPokemon
+	Order int
 }
