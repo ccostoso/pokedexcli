@@ -7,18 +7,22 @@ type RespPokemon struct {
 	IsDefault      bool   `json:"is_default"`
 	Order          int    `json:"order"`
 	Weight         int    `json:"weight"`
-	Stats          []struct {
-		BaseStat int `json:"base_stat"`
-		Stat     struct {
-			Name string `json:"name"`
-			URL  string `json:"url"`
-		} `json:"stat"`
-	} `json:"stats"`
-	Types []struct {
-		Slot int `json:"slot"`
-		Type struct {
-			Name string `json:"name"`
-			URL  string `json:"url"`
-		} `json:"type"`
-	} `json:"types"`
+	Stats          []Stat `json:"stats"`
+	Types          []Type `json:"types"`
+}
+
+// NamedAPIResource is PokeAPI's common { name, url } reference shape, reused across many endpoints
+type NamedAPIResource struct {
+	Name string `json:"name"`
+	URL  string `json:"url"`
+}
+
+type Stat struct {
+	BaseStat int              `json:"base_stat"`
+	Stat     NamedAPIResource `json:"stat"`
+}
+
+type Type struct {
+	Slot int              `json:"slot"`
+	Type NamedAPIResource `json:"type"`
 }
