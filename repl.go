@@ -14,6 +14,7 @@ type config struct {
 	commands             map[string]cliCommand
 	pokeapiClient        pokeapi.Client
 	pokecache            pokecache.Cache
+	caughtPokemon        map[string]pokeapi.RespPokemon
 	nextLocationsURL     *string
 	previousLocationsURL *string
 }
@@ -62,23 +63,28 @@ func getCommands() map[string]cliCommand {
 		},
 		"exit": {
 			name:        "exit",
-			description: "Exit the Pokedex",
+			description: "Exit the Pokédex",
 			callback:    commandExit,
 		},
 		"map": {
 			name:        "map",
-			description: "Displays a map of the Pokedex",
+			description: "Displays a list of Pokémon locations",
 			callback:    commandMap,
 		},
 		"mapb": {
 			name:        "mapb",
-			description: "Displays the previous map of the Pokedex",
+			description: "Displays the previous list of Pokémon locations",
 			callback:    commandMapb,
 		},
 		"explore": {
 			name:        "explore",
-			description: "Explore a specific location in the Pokedex",
+			description: "Explore a specific location in the Pokédex",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch",
+			description: "Catch a Pokémon in the Pokédex",
+			callback:    commandCatch,
 		},
 	}
 }
