@@ -7,7 +7,7 @@ import (
 	"github.com/ccostoso/pokedexcli/internal/pokeapi"
 )
 
-func commandMap(cfg *config) error {
+func commandMap(cfg *config, args ...string) error {
 	var locationsResp pokeapi.RespShallowLocations
 
 	// Cache key must reflect the specific page being requested, not a fixed name
@@ -44,7 +44,7 @@ func commandMap(cfg *config) error {
 	return nil
 }
 
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, args ...string) error {
 	var locationsResp pokeapi.RespShallowLocations
 
 	if cfg.previousLocationsURL == nil {

@@ -32,7 +32,7 @@ func startRepl(cfg *config) {
 		if len(words) > 0 {
 			command := words[0]
 			if cmd, exists := cfg.commands[command]; exists {
-				err := cmd.callback(cfg)
+				err := cmd.callback(cfg, words[1:]...)
 				if err != nil {
 					fmt.Println("Error:", err)
 				}
@@ -50,7 +50,7 @@ func startRepl(cfg *config) {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(cfg *config) error
+	callback    func(cfg *config, args ...string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -74,6 +74,11 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Displays the previous map of the Pokedex",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore",
+			description: "Explore a specific location in the Pokedex",
+			callback:    commandExplore,
 		},
 	}
 }
