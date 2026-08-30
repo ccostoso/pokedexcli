@@ -16,8 +16,11 @@ func TestCommandCatch(t *testing.T) {
 		expected []string
 	}{
 		{
-			input:    "catch pikachu",
-			expected: []string{"You caught pikachu!", "pikachu escaped!"},
+			input: "catch pikachu",
+			expected: []string{
+				"Throwing a Pokeball at pikachu...\nYou caught pikachu!",
+				"Throwing a Pokeball at pikachu...\npikachu escaped!",
+			},
 		},
 	}
 
@@ -25,6 +28,7 @@ func TestCommandCatch(t *testing.T) {
 		commands:      getCommands(),
 		pokeapiClient: pokeapi.NewClient(5 * time.Second),
 		pokecache:     pokecache.NewCache(5 * time.Minute),
+		caughtPokemon: make(map[string]pokeapi.RespPokemon),
 	}
 
 	for _, c := range cases {

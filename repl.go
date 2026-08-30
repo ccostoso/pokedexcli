@@ -5,19 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
-
-	"github.com/ccostoso/pokedexcli/internal/pokeapi"
-	"github.com/ccostoso/pokedexcli/internal/pokecache"
 )
-
-type config struct {
-	commands             map[string]cliCommand
-	pokeapiClient        pokeapi.Client
-	pokecache            pokecache.Cache
-	caughtPokemon        map[string]pokeapi.RespPokemon
-	nextLocationsURL     *string
-	previousLocationsURL *string
-}
 
 func startRepl(cfg *config) {
 	scanner := bufio.NewScanner(os.Stdin)
@@ -45,47 +33,6 @@ func startRepl(cfg *config) {
 
 	if err := scanner.Err(); err != nil {
 		fmt.Println("Error reading input:", err)
-	}
-}
-
-type cliCommand struct {
-	name        string
-	description string
-	callback    func(cfg *config, args ...string) error
-}
-
-func getCommands() map[string]cliCommand {
-	return map[string]cliCommand{
-		"help": {
-			name:        "help",
-			description: "Displays a help message",
-			callback:    commandHelp,
-		},
-		"exit": {
-			name:        "exit",
-			description: "Exit the Pokédex",
-			callback:    commandExit,
-		},
-		"map": {
-			name:        "map",
-			description: "Displays a list of Pokémon locations",
-			callback:    commandMap,
-		},
-		"mapb": {
-			name:        "mapb",
-			description: "Displays the previous list of Pokémon locations",
-			callback:    commandMapb,
-		},
-		"explore": {
-			name:        "explore",
-			description: "Explore a specific location in the Pokédex",
-			callback:    commandExplore,
-		},
-		"catch": {
-			name:        "catch",
-			description: "Catch a Pokémon in the Pokédex",
-			callback:    commandCatch,
-		},
 	}
 }
 
